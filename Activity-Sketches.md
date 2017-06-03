@@ -32,10 +32,11 @@ print('Column density at 1000 km: {:.4g}'.format(oh_coma.column_density(eph, 100
 # Simulate an image of the 0-0 band at 3090 Å
 fov = np.array((100, 100)) * u.arcsec
 pixelscale = 1 * u.arcsec / u.pixel
-L_N = 2e-15 * u.erg / u.s / u.molecule / u.au**2  # Schleicher and A'Hearn 1988, for r-dot = 0 km/s
+L_N = 2e-15 * u.erg / u.s / u.molecule * u.au**2  # Schleicher and A'Hearn 1988, for r-dot = 0 km/s at 1 au
 rho = util.rarray((100, 100)) * u.arcsec
-im = L_N * oh_coma.column_density(eph, rho)
+im = L_N / eph.rh**2 * oh_coma.column_density(eph, rho)
 
+# display it
 fig = aplpy.FITSFigure(im.value)
 fig.show_colorscale(cmap='viridis')
 fig.colorbar.set_axis_label_text('Flux ({})'.format(im.unit))
