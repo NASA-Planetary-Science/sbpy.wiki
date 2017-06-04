@@ -56,7 +56,7 @@ Simulate an image of the 0-0 band and display it.
 ```
 fov = (100, 100) * u.pixel
 scale = 1 * u.arcsec / u.pixel
-rho = utils.rarray(fov.value) * u.arcsec
+rho = utils.rarray(fov) * scale
 im = L_N / eph.rh**2 * oh_coma.column_density(rho, eph)
 
 fig = aplpy.FITSFigure(im.value)
