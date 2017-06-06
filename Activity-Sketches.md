@@ -66,3 +66,5 @@ fig.colorbar.set_axis_label_text('Flux ({})'.format(im.unit))
 
 ## Notes
 `astropy.units` does not have the `molecule` unit.  Perhaps we should create one, though.  It does have `mole`.
+
+Above, I used a class named `Ephemeris` for the ephemeris data.  There probably should be some close relationship between `Ephemeris` and `astropy`'s `SkyCoord`.
