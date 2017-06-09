@@ -27,7 +27,8 @@ spec = spectroscopy.Spectrum(flux=data, dispersion=xaxis,
 Return the y-axis converted to a new unit.
 
 ```
-spec.units(flux_unit='K')
+spec.units(flux_unit=u.K)
+spec.units(dispersion_unit=u.km/u.s)
 ```
 
 ## Model fit
