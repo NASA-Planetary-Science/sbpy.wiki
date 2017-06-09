@@ -53,6 +53,8 @@ The fit type could be provided by a Haser coma model.
 spec_model = SpectralModel(type='Haser', molecule='H2O')
 
 spec.fit(model=spec_model)
+
+print(spec.fit_info)
 ```
 
 ```python
