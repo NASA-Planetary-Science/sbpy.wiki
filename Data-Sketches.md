@@ -24,6 +24,6 @@
     obs = data.Observations(objectname)
     obs.query_mpc()
     obs.image_search(date)
-    obs.pdf_ferret()
+    obs.pds_ferret()
 ```
 
