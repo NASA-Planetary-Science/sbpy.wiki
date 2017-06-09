@@ -27,8 +27,8 @@ spec = spectroscopy.Spectrum(flux=data, dispersion=xaxis,
 Return the y-axis converted to a new unit.
 
 ```python
-spec.units(flux_unit=u.K)
-spec.units(dispersion_unit=u.km/u.s)
+spec.convert_units(flux_unit=u.K)
+spec.convert_units(dispersion_unit=u.km/u.s)
 ```
 
 ```python
@@ -44,8 +44,18 @@ Part of the line fitting can be done interactively as in IRAF.
 # fit the continuum baseline
 spec.baseline(subtract=True)
 
-spec.fit('gaussian')
+spec.fit(model='gaussian')
+```
 
+The fit type could be provided by a Haser coma model.
+
+```python
+spec_model = SpectralModel(type='Haser', molecule='H2O')
+
+spec.fit(model=spec_model)
+```
+
+```python
 # plot spectral fit
 spec.fit.plot_fit()
 
