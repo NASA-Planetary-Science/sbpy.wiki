@@ -57,7 +57,7 @@ spec.fit(model=spec_model)
 
 ```python
 # plot spectral fit
-spec.fit.plot_fit()
+spec.plot(show_fit=True)
 
 print(spec.fit.equivalent_width)
 ```
