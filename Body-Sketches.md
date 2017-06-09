@@ -1,5 +1,6 @@
 ## Body Sketches
 
+```python
     from sbpy import Body as body
 
     ceres = body('1 Ceres') # provide a name/designation/number
@@ -22,6 +23,7 @@
     # 2. db query is inherited by Body from Data
     ceres.get_physical_properties()
     # advantage: can populate property attributes
+```
 
 Do we want to use `set` and `get` function for attributes? The advantage could be that we could, e.g., check if the taxonomy is valid and that we have a sample spectrum available...
 
