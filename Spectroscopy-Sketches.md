@@ -7,7 +7,7 @@ Create a model for a molecular gas coma and fit observed line emission.
 This example shows reading of an spectrum and fitting of an spectral model
 for a line emission.
 
-```
+```python
 import astropy.units as u
 from sbpy.spectroscopy import read, Spectrum, SpectralModel
 from sbpy.ephemeris import Ephemeris
@@ -17,7 +17,7 @@ spec = spectroscopy.read(file_name, format='fits')
 
 A 1D spectrum could be defined using numpy arrays as well.
 
-```
+```python
 spec = spectroscopy.Spectrum(flux=data, dispersion=xaxis,
 				unit=u.erg/u.s/u.cm**2/u.AA)
 ```
@@ -26,7 +26,7 @@ spec = spectroscopy.Spectrum(flux=data, dispersion=xaxis,
 
 Return the y-axis converted to a new unit.
 
-```
+```python
 spec.units(flux_unit=u.K)
 spec.units(dispersion_unit=u.km/u.s)
 ```
@@ -35,7 +35,7 @@ spec.units(dispersion_unit=u.km/u.s)
 
 Part of the line fitting can be done interactively as in IRAF.
 
-```
+```python
 # fit the continuum baseline
 spec.baseline(subtract=True)
 
