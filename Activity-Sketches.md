@@ -1,6 +1,6 @@
 # Haser coma model
 
-Create a Haser coma model for OH at comet Encke and image it from Earth on 2017 Jan 1.
+Create a Haser coma model (Haser 1957) for OH at comet Encke and image it from Earth on 2017 Jan 1.
 
 ## Code
 ```python
@@ -70,3 +70,14 @@ fig.colorbar.set_axis_label_text('Flux ({})'.format(im.unit))
 Above, I used a class named `Ephemeris` for the ephemeris data.  There probably should be some close relationship between `Ephemeris` and `astropy`'s `SkyCoord`.
 
 How to handle different apertures for the Haser model?  The above assumes a circular aperture.  Rectangular apertures and Gaussian beams are also common.
+
+# Vectorial coma model
+For the vectorial model of Festou (1981), we create and instance of the `Vectorial` class, but otherwise the script is the same.  Following the [Web Vectorial Model](http://www.boulder.swri.edu/wvm/input_desc.html) inputs:
+```python
+v_h2o = 0.85 * u.km / u.s  # speed of the parent
+tau_h2o = 86430 * u.s      # total lifetime of the parent
+tau_h2o_d = 101730 * u.s   # parent disassociative lifetime
+v_oh = 1.05 * u.km / u.s   # speed of daughter
+tau_oh = 1.29e5 * u.s      # total lifetime of daughter
+oh_coma = activity.Vectorial(Q_oh, v_h2o, tau_h2o, tau_h2o_d, v_oh, tau_oh)
+```
