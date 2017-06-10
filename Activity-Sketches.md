@@ -103,7 +103,7 @@ from sbpy.orbit import Elliptical, Elements
 To generate syndynes, we need heliocentric rectangular coordinates of our target at every time step.  Here, we will compute these from the orbital elements, but they could be computed from any class with a `state` method.  
 ```python
 comet = '2P'
-date = Time('2017-01-01', scale='utc') - dt
+date = Time('2017-01-01', scale='utc')
 el = Elements.from_mpc(comet)  # grab most recent orbital elements the Minor Planet Center
 orbit = Elliptical(el)
 
