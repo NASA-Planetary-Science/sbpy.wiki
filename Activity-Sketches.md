@@ -69,11 +69,9 @@ fig.colorbar.set_axis_label_text('Flux ({})'.format(im.unit))
 ```
 
 ## Notes
-`astropy.units` does not have the `molecule` unit.  Perhaps we should create one, though.  It does have `mole`.
-
-Above, I used a class named `Ephemeris` for the ephemeris data.  There probably should be some close relationship between `Ephemeris` and `astropy`'s `SkyCoord`.
-
-How to handle different apertures for the Haser model?  The above assumes a circular aperture.  Rectangular apertures and Gaussian beams are also common.
+* `astropy.units` does not have the `molecule` unit.  Perhaps we should create one, though.  It does have `mole`.
+* Above, I used a class named `Ephemeris` for the ephemeris data.  There probably should be some close relationship between `Ephemeris` and `astropy`'s `SkyCoord`.
+* How to handle different apertures for the Haser model?  The above assumes a circular aperture.  Rectangular apertures and Gaussian beams are also common.
 
 # Vectorial coma model
 For the vectorial model of Festou (1981), we create and instance of the `Vectorial` class, but otherwise the script is the same.  Following the [Web Vectorial Model](http://www.boulder.swri.edu/wvm/input_desc.html) inputs:
