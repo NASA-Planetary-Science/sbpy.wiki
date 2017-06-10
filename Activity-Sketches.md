@@ -1,3 +1,7 @@
+# Table of contents
+* [Haser coma model](#haser-coma-model)
+* [Vectorial coma model](#vectorial-coma-model)
+
 # Haser coma model
 
 Create a Haser coma model (Haser 1957) for OH at comet Encke and image it from Earth on 2017 Jan 1.
