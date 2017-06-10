@@ -1,6 +1,7 @@
 # Table of contents
 * [Haser coma model](#haser-coma-model)
 * [Vectorial coma model](#vectorial-coma-model)
+* [Syndynes and synchrones](#syndynes-and-synchrones)
 
 # Haser coma model
 
@@ -8,7 +9,6 @@ Create a Haser coma model (Haser 1957) for OH at comet Encke and image it from E
 
 ## Code
 ```python
-from scipy import integrate
 import aplpy
 from astropy.time import Time
 import astropy.units as u
@@ -85,3 +85,68 @@ v_oh = 1.05 * u.km / u.s   # speed of daughter
 tau_oh = 1.29e5 * u.s      # total lifetime of daughter
 oh_coma = activity.Vectorial(Q_oh, v_h2o, tau_h2o, tau_h2o_d, v_oh, tau_oh)
 ```
+
+# Syndynes and synchrones
+Create a set of syndynes for comet Encke as seen from Earth on 2017 Jan 1.
+
+## Code
+```python
+import matplotlib.pyplot as plt
+from astropy.time import Time
+import astropy.units as u
+import astropy.coordinates as coords
+from sbpy import activity
+from sbpy.ephemeris import Ephemeris
+from sbpy.orbit import Elliptical, Elements
+```
+
+To generate syndynes, we need heliocentric rectangular coordinates of our target at every time step.  Here, we will compute these from the orbital elements, but they could be computed from any class with a `state` method.  
+```python
+comet = '2P'
+date = Time('2017-01-01', scale='utc') - dt
+el = Elements.from_mpc(comet)  # grab most recent orbital elements the Minor Planet Center
+orbit = Elliptical(el)
+
+print("""Encke's position and velocity on {date}:
+  r = {rv[0]}
+  v = {rv[1]}
+""".format(date=date, rv=orbit.state(date)))
+
+syn = activity.Syndynes(orbit, date)
+```
+
+Syndynes are parameterized with the unitless `beta`, the ratio of the force from solar radiation pressure to the force from solar gravity.
+```python
+betas = np.logspace(0, -3, 13)
+ages = np.linspace(0, 100, 101)  # time steps for each beta
+```
+
+Each call to `syn.syndynes` returns an array of `SkyCoord`, one for each time step.  The coordinates are computed as Cartesian coordinates in a heliocentric reference frame.  If an observer location is provided, they are transformed into a coordinate system at the observer.
+```python
+# Set up figure
+fig = plt.figure(1)
+fig.clear()
+ax = fig.add_subplot(111, projection='polar')
+
+dct = coords.EarthLocation.of_site('DCT')
+for beta in betas:
+    c = syn.syndyne(beta, ages, location=dct)
+    r = c[0].separation(c)
+    pa = c[0].position_angle(c)
+    ax.plot(r.arcsec, pa.radian)
+```
+
+Repeat with synchrones, every tenth timestep:
+```python
+for age in ages[::10]:
+    c = syn.synchrone(betas, age, location=dct)
+    r = c[0].separation(c)
+    pa = c[0].position_angle(c)
+    ax.plot(r.arcsec, pa.radian)
+
+plt.show()
+```
+
+## Notes
+* We should add IAU observatory codes to `astropy`, or otherwise figure out how to use them in the `EarthLocation.of_site()` call.
+* Probably worth wrapping up all the plotting into convenience functions like `plot_syndynes(betas, ages, location=dct)`.
