@@ -2,16 +2,18 @@
 ```python
 import matplotlib.pyplot as plt
 from astropy.io import fits
-from sbpy.image import CometaryEnhancement, centroid
+from sbpy.image import CometaryEnhancement, PSFSubtraction, centroid
 
 im = fits.open('comet.fits')
 
 # cometary enhancement techniques typically need subpixel centering
 gyx = 101, 99  # y, x guess
 cyx = centroid(im[0].data, gyx, method='comet')  # use the special comet centering method
+ayx = centroid(im[0].data, gyz, method='psf')    # use a simple weighted centering model for asteroids 
+                                                 # and other point sources
 
 # One class to join them all?
-enhance = CometaryEnhancement(im, cyx)
+enhance = CometaryEnhancement(im[0], cyx) # MM: added [0] to im, might help to avoid confusion in multi-ext fits
 
 fig, axes = plt.subplots(2, 2)
 axes[0, 0].imshow(enhance.azavg_norm())          # divide by azimuthal average, default parameters
@@ -21,4 +23,17 @@ axes[1, 1].imshow(enhance.rvsf(a=1, b=1, n=0.1)) # radially variable spatial fil
 
 # allow single line enhancements?
 axes[1, 0].imshow(CometaryEnhancement.rho_norm(im=im[0].data, yx=cyx))
+
+# --- asteroids
+
+# create a model PSF from all point sources in the field
+psfmodel = PSFSubtraction(im[0])
+
+# subtract psfmodel from source
+sub = psfmodel.subtract(im[0], ayx, scaling='peak') # scale psfmodel such that it fits the peak of the target
+
+# create a radial average histogram
+from utils import radavg
+
+plt.bar(radavg(sub, ayx)) 
 ```
