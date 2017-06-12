@@ -1,29 +1,69 @@
 # Data Sketches
 
+New proposal: in the `data` module we provide classes for orbital elements (`OrbElements`), ephemerides (`Ephemerides`), physical properties (`PhysProp`), and observations (`Observations`). These classes can be instantiated to load data from databases, populate them manually, use them as input and output for functions from other modules.
+
+## OrbElements
+
 ```python
-    from sbpy import Data as data
-    
-    # query ephemerides
-    eph = data.Ephemerides(objectname)
-    eph.query_horizons(observatory, epoch)
-    eph.query_imcce(observatory, epoch)
-    eph.query_astorb(observatory, epoch)
-    eph.query_mpc(observatory, epoch)
+from sbpy.Data import OrbElements
 
-    # query orbital elements
-    el = data.Elements(objectname)
-    el.query_horizons(center, epoch)
-    el.query_astdys()
-    el.query_mpc()
+# retrieve elements from databases
+orb = OrbElements.from_horizons('ceres', epoch=2351234.5678910)
+orb = OrbElements.from_mpc('ceres')
+orb = OrbElements.from_astdys('ceres')
 
-    # query physical properties
-    phys = data.PhysicalProperties(objectname)
-    phys.query_astorb()
+# manually set elements
+orb = OrbElements(number=1, name='Ceres', a=2.7674, e=.0756)
+orb.i = 10.59321
 
-    # query observations
-    obs = data.Observations(objectname)
-    obs.query_mpc()
-    obs.image_search(date)
-    obs.pds_ferret()
+# ceres to rebound?
+# ceres to ephem?
+```
+`orb` is an astropy.table; all functions provide the same core columns (a, e, i, epoch ...) but differ in secondary information.
+
+
+## Ephemerides
+
+```python
+from sbpy.Data import Ephemerides
+
+eph = Ephemerides.from_mpc('ceres', '568', '2351234.5678910')
+eph = Ephemerides.from_horizons('ceres', '568', '2351234.5678910')
+eph = Ephemerides.from_imcce('ceres', '568', '2351234.5678910')
+eph = Ephemerides.from_astorb('ceres', '568', '2351234.5678910')
+
+# check observability 
+import ObsUtil from sbpy
+obsplot = ObsUtil.obsplot([eph1, eph2, eph3])
+script = ObsUtil.obsscript([eph1, eph2, eph3])
 ```
 
+## PhysProp
+
+```python
+from sbpy.Data import PhysProp
+from astropy import Units as u
+
+phys = PhysProp.from_astorb('ceres')
+phys = PhysProp.from_sbdb('ceres')
+
+phys.diam = 1000*u.km
+phys.pv = 0.1
+
+H = phys.H_from_diam_and_pv()
+
+# use physical properties in thermal
+from sbpy import Thermal
+
+thermalflux = Thermal.neatm(phys, eph, eta=1.2, reflected_solar=True)
+```
+
+## Observations
+
+```python
+from sbpy.Data import Observations
+
+mpc = Observations.mpc('ceres')  # create a table of observations from MPC
+img = Observations.image_search('ceres') # create a list of images
+pds = Observations.pds_ferret('ceres') # return all data from PDS
+```
