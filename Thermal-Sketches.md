@@ -18,7 +18,7 @@ phys.pv = 0.3
 
 lam = np.arange(1, 20, 5)*u.micron
 
-therm = Thermal.neatm(eph, phys, eta=1.2)
+therm = Thermal.neatm(eph, phys, lam, eta=1.2)
 therm = Thermal.frm(eph, phys, lam)
 ```
 
