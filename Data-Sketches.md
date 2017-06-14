@@ -5,19 +5,35 @@ New proposal: in the `data` module we provide classes for orbital elements (`Orb
 ## OrbElements
 
 ```python
+from astropy.time import Time
+from astropy.units import u
 from sbpy.Data import OrbElements
 
 # retrieve elements from databases
-orb = OrbElements.from_horizons('ceres', epoch=2351234.5678910)
+epoch = Time('2018-05-14', scale='utc')
+orb = OrbElements.from_horizons('ceres', epoch=epoch)
 orb = OrbElements.from_mpc('ceres')
 orb = OrbElements.from_astdys('ceres')
 
 # manually set elements
-orb = OrbElements(number=1, name='Ceres', a=2.7674, e=.0756)
-orb.i = 10.59321
+orb = OrbElements(number=1, 
+                  name='Ceres', 
+                  a=2.7674*u.au, 
+                  e=.0756)
+orb.i = 10.59321*u.deg
 
-# ceres to rebound?
-# ceres to ephem?
+# derive ephemerides using pyephem
+from sbpy.Data import Ephemerides
+eph = Ephemerides.from_pyephem(orb, 
+                               location={'name':'Flagstaff', 
+                                         'geolon':XXX, 
+                                         'geolat':YYY, 
+                                         'altitude':'2100'},
+                               epoch=epoch)
+
+# using oorb to fit manually provided ephemerides
+eph = Ephemerides(ra = ra_data, dec=dec_data, epochs=epoch_data)
+orb = Ephemerides.orbfit(eph)
 ```
 `orb` is an astropy.table; all functions provide the same core columns (a, e, i, epoch ...) but differ in secondary information.
 
@@ -34,8 +50,17 @@ eph = Ephemerides.from_astorb('ceres', '568', '2351234.5678910')
 
 # check observability 
 import ObsUtil from sbpy
-obsplot = ObsUtil.obsplot([eph1, eph2, eph3])
-script = ObsUtil.obsscript([eph1, eph2, eph3])
+obsplot = ObsUtil.plot([eph1, eph2, eph3])
+script = ObsUtil.script([eph1, eph2, eph3])
+
+# get ephemerides from orbital elements using PyEphem
+orb = 
+eph = Ephemerides.from_pyephem(orb, 
+                               location={'name':'Flagstaff', 
+                                         'geolon':XXX, 
+                                         'geolat':YYY, 
+                                         'altitude':'2100'},
+                               epoch=epoch)
 ```
 
 ## PhysProp
