@@ -16,9 +16,10 @@ phys.diam = 0.3*u.km
 phys.pv = 0.3
 # photometric slope not provided: use default 0.15 
 
+lam = np.arange(1, 20, 5)*u.micron
 
 therm = Thermal.neatm(eph, phys, eta=1.2)
-therm = Thermal.frm(eph, phys)
+therm = Thermal.frm(eph, phys, lam)
 ```
 
 ## Fit thermal model to observations
