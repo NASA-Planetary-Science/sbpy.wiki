@@ -7,6 +7,7 @@ Please create one sketch page per module. Here is a reminder for who is in charg
 * `imageanalysis` - MSK (comet enhancement), MM (PSF subtraction)
 * `thermal` - MM
 * `obsutil` - MM + MSK
+* `reference` - MM
 
 If you have useful little functions and don't know where to put them, add them to `utils` and we will see later what to do with those functions.
 
