@@ -16,7 +16,7 @@ from sbpy.Data import Ephemerides, PhysProp
 
 ref = Reference()
 
-epoch = Time('2019-03-12 12:30:00', scale='utc', ref=ref) # add astropy reference 
+epoch = Time('2019-03-12 12:30:00', scale='utc')  
 eph = Ephemerides.from_horizons('2015 HW', '568', epoch, ref=ref) # add Horizons reference 
 
 phys = PhysProp()
