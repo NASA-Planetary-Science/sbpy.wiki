@@ -2,7 +2,7 @@
 
 The `reference` class will be used to collect references (DOIs?) for individual analyses. The class provides a function that translates the DOIs to bibtex or text pieces using the `ADS` package.
 
-The backbone of `reference` is a list of `OrderedDict`s, each containing the following items: `method`, `implementation`.   
+The backbone of `reference` is a list of `OrderedDict`s, each containing the following items: `method` (optional), `implementation` (required).   
 
 ```python
 
@@ -28,5 +28,16 @@ lam = np.arange(1, 20, 5)*u.micron
 therm = Thermal.neatm(eph, phys, lam, eta=1.2, ref=ref) # add neatm reference
 therm = Thermal.frm(eph, phys, lam, ref=ref) # add frm reference
 
-print(ref.to_bibtex())
 print(ref.to_text())
+# # JPL Horizons:
+# implementation: Giorgini ..
+# # NEATM:
+# method: Harris ...
+# implementation: XXX
+# FRM:
+# method: Lebofsky ...
+# implementation: XXX 
+
+
+# write bibtext file
+open('mybib.bib').write(ref.to_bibtex())
