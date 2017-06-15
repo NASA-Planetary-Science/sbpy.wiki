@@ -23,11 +23,16 @@ axes[1, 1].imshow(enhance.rvsf(a=1, b=1, n=0.1)) # radially variable spatial fil
 
 # allow single line enhancements?
 axes[1, 0].imshow(CometaryEnhancement.rho_norm(im=im[0].data, yx=cyx))
+```
 
-# --- asteroids
+# PSF subtraction tools
 
+```python
 # create a model PSF from all point sources in the field
-psfmodel = PSFSubtraction(im[0])
+psfmodel = PSFSubtraction.create_psf(im[0])
+
+# create a model PSF from an activity object
+psfmodel = PSFSubtraction.create_psf(im.value, size=20) # with im_value from activity sketches
 
 # subtract psfmodel from source
 sub = psfmodel.subtract(im[0], ayx, scaling='peak') # scale psfmodel such that it fits the peak of the target
