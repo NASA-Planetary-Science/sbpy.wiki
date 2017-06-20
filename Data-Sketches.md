@@ -42,11 +42,14 @@ orb = Ephemerides.orbfit(eph)
 
 ```python
 from sbpy.Data import Ephemerides
+from astropy.time import Time
 
-eph = Ephemerides.from_mpc('ceres', '568', '2351234.5678910')
-eph = Ephemerides.from_horizons('ceres', '568', '2351234.5678910')
-eph = Ephemerides.from_imcce('ceres', '568', '2351234.5678910')
-eph = Ephemerides.from_astorb('ceres', '568', '2351234.5678910')
+epoch = Time('2018-05-14', scale='utc')
+
+eph = Ephemerides.from_mpc('ceres', '568', epoch)
+eph = Ephemerides.from_horizons('ceres', '568', epoch)
+eph = Ephemerides.from_imcce('ceres', '568', epoch)
+eph = Ephemerides.from_astorb('ceres', '568', epoch)
 
 # check observability 
 import ObsUtil from sbpy
@@ -54,7 +57,11 @@ obsplot = ObsUtil.plot([eph1, eph2, eph3])
 script = ObsUtil.script([eph1, eph2, eph3])
 
 # get ephemerides from orbital elements using PyEphem
-orb = 
+orb = OrbElements(number=1, 
+                  name='Ceres', 
+                  a=2.7674*u.au, 
+                  e=.0756,
+                  ...)
 eph = Ephemerides.from_pyephem(orb, 
                                location={'name':'Flagstaff', 
                                          'geolon':XXX, 
