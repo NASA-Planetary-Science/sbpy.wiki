@@ -100,6 +100,7 @@ thermalflux = NEATM.flux(phys, eph, eta=1.2, reflected_solar=True)
 from sbpy.data import Misc
 
 mpc = Misc.mpc_observations('ceres')  # create a table of observations from MPC
+eph = Misc.sb_search('test.fits') # create a list of small bodies in FITS image
 img = Misc.image_search('ceres') # create a list of images
 pds = Misc.pds_ferret('ceres') # return all data from PDS
 ```
