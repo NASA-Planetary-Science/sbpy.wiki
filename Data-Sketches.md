@@ -94,12 +94,12 @@ from sbpy.thermal import NEATM
 thermalflux = NEATM.flux(phys, eph, eta=1.2, reflected_solar=True)
 ```
 
-## Observations
+## Miscellaneous
 
 ```python
-from sbpy.data import Obs
+from sbpy.data import Misc
 
-mpc = Obs.from_mpc('ceres')  # create a table of observations from MPC
-img = Obs.image_search('ceres') # create a list of images
-pds = Obs.from_pds_ferret('ceres') # return all data from PDS
+mpc = Misc.from_mpc('ceres')  # create a table of observations from MPC
+img = Misc.image_search('ceres') # create a list of images
+pds = Misc.from_pds_ferret('ceres') # return all data from PDS
 ```
