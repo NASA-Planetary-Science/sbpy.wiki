@@ -40,7 +40,12 @@ eph = Ephem.from_pyephem(orb,
 eph = Ephem.from_array([ra, dec, ra_sigma, dec_sigma, epochs, epochs_sigma],
                        names=['ra', 'dec', 'ra_sigma', 'dec_sigma', 'epochs', 'epochs_sigma'])
 orb = Orbit.orbfit(eph)
+
+# using rebound to integrate orbit
+sim = Orbit.integrate(orb, time=1000*u.year, integrator='IAS15')
+orb_future = Orbit.from_rebound(sim)
 ```
+
 Mike added this here:
 ```python
 print(orb.GM)  # default is the Sun = 6.67259 (± 0.00030) x 10-11 kg-1 m3 s-2  (MSK)
