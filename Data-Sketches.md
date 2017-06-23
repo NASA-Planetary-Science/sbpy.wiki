@@ -6,7 +6,7 @@ New proposal: in the `data` module we provide classes for orbital elements (`Orb
 
 ```python
 from astropy.time import Time
-from astropy.units import u
+import astropy.units as u
 from sbpy.Data import OrbElements
 
 # retrieve elements from databases
@@ -21,6 +21,13 @@ orb = OrbElements(number=1,
                   a=2.7674*u.au, 
                   e=.0756)
 orb.i = 10.59321*u.deg
+print(orb.GM)  # default is the Sun = 6.67259 (± 0.00030) x 10-11 kg-1 m3 s-2  (MSK)
+
+# convert state vector into orbit (MSK)
+import astropy.coordinates as coords
+r = coords.HeliocentricTrueEcliptic(coords.CartesianRepresentation(x=1, y=0, z=0, unit=u.au))
+v = coords.HeliocentricTrueEcliptic(coords.CartesianRepresentation(x=30, y=0, z=0, unit=u.km / u.s))
+orb = OrbElements.from_state(r, v)
 
 # derive ephemerides using pyephem
 from sbpy.Data import Ephemerides
