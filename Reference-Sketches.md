@@ -43,7 +43,7 @@ print(ref.to_text())
 open('mybib.bib').write(ref.to_bibtex())
 ```
 
-# Alternate Bibliography registry
+# Alternate bibliography registry
 An alternate method that does not require passing optional arguments, i.e., less effort for the end-user. (MSK)
 
 ```python
