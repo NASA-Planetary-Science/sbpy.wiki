@@ -67,3 +67,12 @@ print(bib.citations())
 # Prints `None`
 
 ```
+
+Meanwhile, `sbpy` methods would register their citations whenever they are used:
+```python
+class NEATM():
+    def __init__(D, Ap, eta):
+        from .. import bib
+        bib.register(Bib('1998Icar..131..291H', source='sbpy.thermal.NEATM'))
+```
+`bib.register` will check if the citation tracking is enabled and internally save the citation as needed.
