@@ -41,3 +41,29 @@ print(ref.to_text())
 
 # write bibtext file
 open('mybib.bib').write(ref.to_bibtex())
+```
+
+# Alternate Bibliography registry
+An alternate method that does not require passing optional arguments, i.e., less effort for the end-user. (MSK)
+
+```python
+from sbpy import bib
+from sbpy.data import Ephem
+
+eph = Ephem.from_horizons('encke')
+print(bib.citations())
+# Prints `None` because citation tracking has not been enabled.
+
+bib.track()
+eph = Ephem.from_horizons('encke')
+print(bib.citations())
+# Prints `Bib('Giorgini et al. 1996')`
+
+# disable tracking and remove all tracked citations
+bib.stop()
+bib.reset()
+eph = Ephem.from_horizons('encke')
+print(bib.citations())
+# Prints `None`
+
+```
