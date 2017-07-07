@@ -73,6 +73,8 @@ script = obsutil.script([eph1, eph2, eph3])
 
 # get ephemerides from orbital elements using PyEphem (see above)
 ```
+Requirements:
+* Shape model requires sub-solar lat, long, sub-observer lat, long from `Ephem`.
 
 ## PhysProp
 
