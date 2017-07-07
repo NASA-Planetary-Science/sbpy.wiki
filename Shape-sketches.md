@@ -1,6 +1,6 @@
-# Calculate a photometric lightcurve of an asteroid
-
 Shape module realizes a ```shape``` class and implements methods such as load and save a shape model from and to a data file with some particular format, and performs calculations that rely on the shape of an asteroid, such as its lightcurve at a particular epoch.
+
+## Calculate a photometric lightcurve of an asteroid
 
 ```python
 
