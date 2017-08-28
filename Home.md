@@ -1,4 +1,4 @@
-Please create one sketch page per module. Here is a reminder for who is in charge of what:
+Welcome to the `sbpy` wiki! For a an overview of the module and class structure of `sbpy`, please refer to the [documentation](http://sbpy.readthedocs.io/en/latest/index.html). This wiki provides a means to discuss this structure. Listed below are the main modules of `sbpy`, each of which has a separate wiki page to discuss functionality and design. Feel free to edit these pages with care. Abbreviations after the modules names refer to the person who is mainly responsible for this module. 
 
 * `activity`- MSK
 * `spectroscopy` - MdVB
@@ -8,8 +8,6 @@ Please create one sketch page per module. Here is a reminder for who is in charg
 * `thermal` - MM
 * `obsutil` - MM + MSK
 * `reference` - MM
+* `utils` 
 
-If you have useful little functions and don't know where to put them, add them to `utils` and we will see later what to do with those functions.
-
-MM: I removed `body` as it got obsolete with changes in`Data` - check it out
-MM: I also removed `orbit`, which is not part of `Data`
+If you have useful little functions and don't know where to put them, add them to `utils`.
