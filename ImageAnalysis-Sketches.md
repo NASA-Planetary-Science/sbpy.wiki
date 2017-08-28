@@ -1,6 +1,6 @@
 # Cometary image enhancements
 
-Python implementation of the [cometary enhance filters by N. Samarasinha](https://www.psi.edu/research/cometimen).
+Python implementation of the [cometary enhancement filters by N. Samarasinha](https://www.psi.edu/research/cometimen).
 
 ```python
 import matplotlib.pyplot as plt
