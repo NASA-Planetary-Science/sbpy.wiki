@@ -1,5 +1,7 @@
 # Thermal Sketches
 
+Class for estimating and fitting thermal infrared fluxes of atmosphereless bodies using different model approaches.
+
 ## Estimate flux of a body using different models
 
 ```python
@@ -21,9 +23,6 @@ lam = np.arange(1, 20, 5)*u.micron
 therm = Thermal.neatm(eph, phys, lam, eta=1.2)
 therm = Thermal.frm(eph, phys, lam)
 ```
-
-## Fit thermal model to observations
-
 
 
 
