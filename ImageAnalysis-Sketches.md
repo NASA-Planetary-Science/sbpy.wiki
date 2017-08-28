@@ -1,4 +1,7 @@
 # Cometary image enhancements
+
+Python implementation of the [cometary enhance filters by N. Samarasinha](https://www.psi.edu/research/cometimen).
+
 ```python
 import matplotlib.pyplot as plt
 from astropy.io import fits
@@ -26,6 +29,8 @@ axes[1, 0].imshow(CometaryEnhancement.rho_norm(im=im[0].data, yx=cyx))
 ```
 
 # PSF subtraction tools
+
+Wrappers for PSF subtraction techniques using the [photutils](https://github.com/astropy/photutils) affiliated package.
 
 ```python
 # create a model PSF from all point sources in the field
