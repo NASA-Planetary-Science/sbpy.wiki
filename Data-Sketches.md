@@ -1,8 +1,8 @@
 # Data Sketches
 
-New proposal: in the `data` module we provide classes for orbital elements (`Orbits`), ephemerides (`Ephem`), physical properties (`Phys`), and observations (`Obs`). These classes can be used to load data from databases, populate them manually, use them as input and output for functions from other modules. No need to instantiate these classes. Basically, every function creates an astropy table holding the data - one line per epoch for ephemerides, orbital elements, and observations; single line tables for physical properties. The number of data columns per table may vary; different functions will have different requirements.
+In the `data` module we provide classes for orbital elements (`Orbits`), ephemerides (`Ephem`), physical properties (`Phys`), and names (`Names`). These classes can be used to load data from databases, populate them manually, use them as input and output for functions from other modules. No need to instantiate these classes. Basically, every function creates an astropy table holding the data - one line per epoch for ephemerides, orbital elements, and observations; single line tables for physical properties. The number of data columns per table may vary; different functions will have different requirements.
 
-## Orbit
+## `data.Orbits`
 
 ```python
 from astropy.time import Time
@@ -46,14 +46,7 @@ sim = Orbit.integrate(orb, time=1000*u.year, integrator='IAS15')
 orb_future = Orbit.from_rebound(sim)
 ```
 
-Mike added this here:
-```python
-print(orb.GM)  # default is the Sun = 6.67259 (± 0.00030) x 10-11 kg-1 m3 s-2  (MSK)
-```
-I (MM) am not sure if we really need this; is `GM` required for going from state vectors to orbital elements? If so, maybe we should implement it as an optional parameter of `Orbit.from_state`? Otherwise, I don't know where this could be relevant. 
-
-
-## Ephemerides
+## `data.Ephem`
 
 ```python
 from sbpy.data import Ephem
@@ -76,7 +69,7 @@ script = obsutil.script([eph1, eph2, eph3])
 Requirements:
 * Shape model requires sub-solar lat, long, sub-observer lat, long from `Ephem`.
 
-## PhysProp
+## `data.Phys`
 
 ```python
 from sbpy.data import Phys
@@ -96,13 +89,23 @@ from sbpy.thermal import NEATM
 thermalflux = NEATM.flux(phys, eph, eta=1.2, reflected_solar=True)
 ```
 
-## Miscellaneous
+## `data.Names`
 
 ```python
-from sbpy.data import Misc
+from sbpy.data import Names
 
-mpc = Misc.mpc_observations('ceres')  # create a table of observations from MPC
-eph = Misc.sb_search('test.fits') # create a list of small bodies in FITS image
-img = Misc.image_search('ceres') # create a list of images
-pds = Misc.pds_ferret('ceres') # return all data from PDS
+ident = Names('1 Ceres')  # automatically splits string in designation, number, name
+print(ident)
+# (None, 1, Ceres)
 ```
+
+## Other functions in `sbpy.data`
+```python
+import sbpy.data as data
+
+eph = data.sb_search('test.fits') # create a list of small bodies in FITS image
+img = data.image_search('ceres') # create a list of images containing this target
+pds = data.pds_ferret('ceres') # return all data from PDS on this target
+```
+
+
