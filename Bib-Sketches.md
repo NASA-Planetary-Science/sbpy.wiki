@@ -1,5 +1,7 @@
 # Bib Sketches
 
+A class that will automatically track references for function used in the current session. A comprehensive bibliography can be produced after running the code in different formats. 
+
 ```python
 from sbpy import bib
 from sbpy.data import Ephem
