@@ -1,6 +1,6 @@
 # ObsUtil Sketches
 
-Check observability of a target during one night:
+A collection of tools for observation planning of small body observations.
 
 ```python
 from sbpy.Data import Ephemerides
