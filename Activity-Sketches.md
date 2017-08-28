@@ -1,3 +1,5 @@
+A collection of comet comae models for gas and dust activity.
+
 # Table of contents
 * [Haser coma model](#haser-coma-model)
 * [Vectorial coma model](#vectorial-coma-model)
