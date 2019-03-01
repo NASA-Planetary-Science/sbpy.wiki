@@ -12,7 +12,7 @@ Guidelines that have to be followed in the design of sbpy function and methods.
 * if only single properties of type Quantity, float, string (or iterables thereof) are provided that fit in either of `Ephem`/`Orbit`/`Phys`, this is permitted (for instance: a function/method takes `phaseangle` as argument, but there are no other argument that would fit into `Ephem`)
 * if there are two or more properties of type Quantity, float, string (or iterables thereof) that fit into either of `Ephem`/`Orbit`/`Phys`, those properties have to be bundled in the object (for instance: in addition to `phaseangle`, a function/method also requires argument `heliodist`; both properties then have to be bundled into a `Ephem` object)
 * float, string, int (and iterables thereof) are only permitted as input parameters if their nature and unit is unambiguosly defined in the function/method docstring
-
+* exceptions to the aforementioned guidelines can be granted to input parameters of private functions that depend on performance
 
 ## Output 
 
