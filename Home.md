@@ -3,6 +3,7 @@ Welcome to the **sbpy** wiki! This wiki is meant as a collection of resources fo
 ## Development Guidelines
 
 Please refer to the following pages for some development guidelines:
+* [Contribution requirements](https://github.com/NASA-Planetary-Science/sbpy/wiki/contribution-requirements) describing the minimum requirements for a contribution to **sbpy**
 * [Function/Method design guidelines](https://github.com/NASA-Planetary-Science/sbpy/wiki/function-method-design) for conventions on input and output types used in functions and methods  
 * [Docstring guidelines](https://github.com/NASA-Planetary-Science/sbpy/wiki/docstring-guidelines) for the formatting of docstrings
 * [RST guidelines](https://github.com/NASA-Planetary-Science/sbpy/wiki/rst-guidelines) for the use of reStructuredText in documentation
